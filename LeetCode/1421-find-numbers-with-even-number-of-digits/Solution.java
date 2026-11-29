@@ -1,0 +1,25 @@
+class Solution {
+    public int findNumbers(int[] nums) {
+        int count = 0;
+
+        for (int i = 0; i < nums.length; i++) {
+            int digits = 0;
+            int num = nums[i];
+
+            if (num == 0) {
+                digits = 1;
+            } else {
+                while (num > 0) {
+                    num = num / 10;
+                    digits++;
+                }
+            }
+
+            if (digits % 2 == 0) {
+                count++;
+            }
+        }
+
+        return count;
+    }
+}
